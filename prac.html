@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Hostel Room Allocation</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f8;
+      color: #333;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: #1f2937;
+      color: white;
+      padding: 1rem 1.5rem;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+    }
+
+
+    .container {
+      padding: 1.5rem;
+    }
+
+
+    .block {
+      margin-bottom: 2rem;
+    }
+
+    .block-title {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: #111827;
+    }
+
+    .floor {
+      margin-bottom: 1.5rem;
+    }
+
+    .floor-title {
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+
+
+    .rooms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .room {
+      width: 90px;
+      height: 90px;
+      border-radius: 8px;
+      padding: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .room:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .available {
+      background-color: #16a34a; 
+    }
+
+    .reserved {
+      background-color: #facc15; 
+      color: #000;
+    }
+
+    .occupied {
+      background-color: #dc2626; 
+    }
+    .legend {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .legend-box {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+    }
+    @media (max-width: 600x) {
+
+      .rooms {
+        flex-direction: column;
+      }
+
+      .room {
+        width: 100%;
+        height: auto;
+        justify-content: space-between;
+        padding: 1rem;
+      }
+
+      .room::after {
+        content: "Tap for details";
+        font-size: 0.8rem;
+        opacity: 0.8;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🏠 ABC College – Girls Hostel</h1>
+  </header>
+  <main class="container">
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-box available"></div> Available
+      </div>
+      <div class="legend-item">
+        <div class="legend-box reserved"></div> Reserved
+      </div>
+      <div class="legend-item">
+        <div class="legend-box occupied"></div> Occupied
+      </div>
+    </div>
+
+    
+    <section class="block">
+      <h2 class="block-title">Block A</h2>
+
+      <div class="floor">
+        <p class="floor-title">Floor 1</p>
+        <div class="rooms">
+          <div class="room available">A101</div>
+          <div class="room occupied">A102</div>
+          <div class="room reserved">A103</div>
+          <div class="room available">A104</div>
+        </div>
+      </div>
+
+      <div class="floor">
+        <p class="floor-title">Floor 2</p>
+        <div class="rooms">
+          <div class="room occupied">A201</div>
+          <div class="room reserved">A202</div>
+          <div class="room available">A203</div>
+          <div class="room occupied">A204</div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="block">
+      <h2 class="block-title">Block B</h2>
+
+      <div class="floor">
+        <p class="floor-title">Floor 1</p>
+        <div class="rooms">
+          <div class="room available">B101</div>
+          <div class="room occupied">B102</div>
+          <div class="room available">B103</div>
+          <div class="room reserved">B104</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
+
