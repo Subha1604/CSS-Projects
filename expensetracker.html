@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Smart Expense Dashboard</title>
+
+<style>
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --card: #1f2933;
+  --accent: #22c55e;
+  --muted: #94a3b8;
+  --danger: #ef4444;
+  --warning: #facc15;
+  --text: #e5e7eb;
+  --radius: 14px;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* DASHBOARD WRAPPER */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  background: var(--panel);
+  padding: 1.2rem;
+}
+
+.sidebar h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  padding: 0.7rem 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.sidebar li:hover {
+  color: var(--accent);
+}
+
+/* MAIN CONTENT */
+.main {
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* SUMMARY CARDS */
+.summary {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1rem;
+  flex: 1 1 150px;
+}
+
+.card span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.card h3 {
+  margin-top: 0.4rem;
+  font-size: 1.4rem;
+}
+
+/* EXPENSE BARS */
+.expenses {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.bar {
+  margin-top: 0.8rem;
+}
+
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+
+.track {
+  background: #020617;
+  border-radius: 10px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 10px;
+}
+
+.food { width: 70%; background: var(--accent); }
+.travel { width: 45%; background: var(--warning); }
+.shopping { width: 30%; background: var(--danger); }
+
+/* TRANSACTIONS */
+.transactions {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.transaction {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #020617;
+  font-size: 0.9rem;
+}
+
+.transaction:last-child {
+  border-bottom: none;
+}
+
+.amount {
+  font-weight: 600;
+}
+
+.negative {
+  color: var(--danger);
+}
+
+/* DESKTOP LAYOUT */
+@media (min-width: 768px) {
+  .dashboard {
+    flex-direction: row;
+  }
+
+  .sidebar {
+    width: 220px;
+    min-height: 100vh;
+  }
+
+  .main {
+    padding: 2rem;
+  }
+
+  .content-grid {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .left,
+  .right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>ExpensePro</h2>
+    <ul>
+      <li>Dashboard</li>
+      <li>Transactions</li>
+      <li>Budgets</li>
+      <li>Reports</li>
+      <li>Settings</li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- SUMMARY -->
+    <section class="summary">
+      <div class="card">
+        <span>Total Balance</span>
+        <h3>₹ 1,25,000</h3>
+      </div>
+      <div class="card">
+        <span>This Month</span>
+        <h3>₹ 32,400</h3>
+      </div>
+      <div class="card">
+        <span>Savings</span>
+        <h3>₹ 18,000</h3>
+      </div>
+    </section>
+
+    <div class="content-grid">
+
+      <!-- LEFT -->
+      <div class="left">
+        <section class="expenses">
+          <h3>Category-wise Expenses</h3>
+
+          <div class="bar">
+            <div class="bar-label">
+              <span>Food</span><span>₹14,000</span>
+            </div>
+            <div class="track"><div class="fill food"></div></div>
+          </div>
+
+          <div class="bar">
+            <div class="bar-label">
+              <span>Travel</span><span>₹9,000</span>
+            </div>
+            <div class="track"><div class="fill travel"></div></div>
+          </div>
+
+          <div class="bar">
+            <div class="bar-label">
+              <span>Shopping</span><span>₹5,400</span>
+            </div>
+            <div class="track"><div class="fill shopping"></div></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="right">
+        <section class="transactions">
+          <h3>Recent Transactions</h3>
+
+          <div class="transaction">
+            <span>Swiggy</span>
+            <span class="amount negative">- ₹420</span>
+          </div>
+          <div class="transaction">
+            <span>Metro Pass</span>
+            <span class="amount negative">- ₹1,200</span>
+          </div>
+          <div class="transaction">
+            <span>Amazon</span>
+            <span class="amount negative">- ₹2,750</span>
+          </div>
+          <div class="transaction">
+            <span>Salary</span>
+            <span class="amount">+ ₹25,000</span>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+</div>
+</body>
+</html>
