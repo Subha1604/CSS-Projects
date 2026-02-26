@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Alchemist - Interactive Book Page</title>
+
+<style>
+
+/* ========== GLOBAL STYLES ========== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+    color:#333;
+    line-height:1.6;
+}
+
+header{
+    background:#4e342e;
+    color:white;
+    text-align:center;
+    padding:30px 20px;
+}
+
+header h1{
+    font-size:38px;
+}
+
+header p{
+    font-size:18px;
+    margin-top:8px;
+}
+
+/* ========== CONTAINER ========== */
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:30px auto;
+}
+
+/* ========== CARD DESIGN ========== */
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    margin-bottom:30px;
+    transition:0.3s ease;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* ========== TABLE ========== */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th, td{
+    border:1px solid #4e342e;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#d7ccc8;
+}
+
+/* ========== IMAGE SECTION ========== */
+.image-section{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.image-section img{
+    width:280px;
+    height:350px;
+    object-fit:cover;
+    border-radius:12px;
+    transition:0.3s;
+}
+
+.image-section img:hover{
+    transform:scale(1.05);
+}
+
+/* ========== VIDEO ========== */
+.video-wrapper{
+    position:relative;
+    padding-bottom:56.25%; /* 16:9 */
+    height:0;
+    overflow:hidden;
+    margin-top:20px;
+}
+
+.video-wrapper iframe{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    border-radius:12px;
+}
+
+/* ========== POLL ========== */
+.poll-options{
+    margin-top:20px;
+}
+
+.poll-options label{
+    display:block;
+    margin-bottom:10px;
+    cursor:pointer;
+}
+
+button{
+    padding:10px 20px;
+    background:#4e342e;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#3e2723;
+}
+
+.result-bar{
+    height:20px;
+    background:#d7ccc8;
+    border-radius:20px;
+    margin:5px 0 15px 0;
+    overflow:hidden;
+}
+
+.result-fill{
+    height:100%;
+    width:0%;
+    background:#6d4c41;
+    transition:width 0.8s ease;
+}
+
+/* ========== FORM ========== */
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+.success-message{
+    color:green;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    padding:15px;
+    background:#4e342e;
+    color:white;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>My Favorite Book</h1>
+    <p>The Alchemist by Paulo Coelho</p>
+</header>
+
+<div class="container">
+
+    <!-- About -->
+    <div class="card">
+        <h2>About The Book</h2>
+        <p style="text-align:center;">
+            The Alchemist inspires readers to follow their dreams and never give up.
+            It motivates students to believe in themselves and work towards their goals.
+        </p>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+        <h2>Book Details</h2>
+        <table> 
+            <tr>
+                 <th>Title</th>
+                  <th>The Alchemist</th> 
+            </tr>
+             <tr> 
+                <th>Author</th> 
+                <th>Paulo Coelho</th> 
+            </tr> 
+            <tr> 
+                <th>Genre</th> 
+                <th>Adventure / Fiction</th> 
+            </tr>
+             <tr> 
+                <th>Year</th> 
+                <th>1988</th> 
+            </tr> 
+        </table>
+    </div>
+
+    <!-- Images -->
+    <div class="card">
+        <h2>Book & Study Inspiration</h2>
+        <div class="image-section">
+            <img src="https://m.media-amazon.com/images/I/71aFt4+OTOL.jpg" alt="Book Cover">
+            <img src="https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg" alt="Study Image">
+        </div>
+    </div>
+
+    <!-- Video -->
+    <div class="card">
+        <h2>Motivational Study Video</h2>
+        <div class="video-wrapper">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/3CQusoJSh0E?si=IVMvU_Npste0prRF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    
+
+        </div>
+    </div>
+
+    <!-- Poll -->
+    <div class="card">
+        <h2>Reader Poll</h2>
+        <div class="poll-options">
+            <label><input type="radio" name="vote" value="0"> Yes, very inspiring!</label>
+            <label><input type="radio" name="vote" value="1"> It was good</label>
+            <label><input type="radio" name="vote" value="2"> Not really</label>
+        </div>
+        <button onclick="submitVote()">Submit Vote</button>
+
+        <div id="results" style="margin-top:20px; display:none;">
+            <p>Poll Results:</p>
+
+            <div>Very Inspiring</div>
+            <div class="result-bar"><div class="result-fill" id="r0"></div></div>
+
+            <div>Good</div>
+            <div class="result-bar"><div class="result-fill" id="r1"></div></div>
+
+            <div>Not Really</div>
+            <div class="result-bar"><div class="result-fill" id="r2"></div></div>
+        </div>
+    </div>
+
+    <!-- Registration -->
+    <div class="card">
+        <h2>Book Club Registration</h2>
+        <form onsubmit="return registerUser(event)">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <textarea rows="4" placeholder="Why do you love reading?" required></textarea>
+            <button type="submit">Register</button>
+            <div class="success-message" id="successMsg"></div>
+        </form>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 | Interactive Book Webpage 📚
+</footer>
+
+<script>
+
+/* Poll Logic */
+let votes = [0,0,0];
+
+function submitVote(){
+    let selected = document.querySelector('input[name="vote"]:checked');
+    if(!selected){
+        alert("Please select an option!");
+        return;
+    }
+
+    votes[selected.value]++;
+    let total = votes.reduce((a,b)=>a+b);
+
+    document.getElementById("results").style.display="block";
+
+    votes.forEach((v,i)=>{
+        let percent = (v/total)*100;
+        document.getElementById("r"+i).style.width = percent + "%";
+    });
+}
+
+/* Registration */
+function registerUser(e){
+    e.preventDefault();
+    document.getElementById("successMsg").innerText =
+        "🎉 Registration Successful! Welcome to the Book Club!";
+    return false;
+}
+
+</script>
+
+</body>
+</html>
